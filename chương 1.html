@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Quản lý dự án - Chương 1 (66 Câu)</title>
+
+  <!-- Tải font Inter từ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tải Tailwind CSS qua CDN và cấu hình chế độ sáng/tối -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden transition-colors duration-200">
+
+  <!-- ===================== THANH ĐIỀU HƯỚNG TRÊN CÙNG ===================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo & Tiêu đề -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-extrabold text-brand-900 dark:text-white tracking-tight truncate">
+              Quản lý dự án — Chương 1
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+              Ngân hàng 66 câu trắc nghiệm (TN_C1.pdf)
+            </p>
+          </div>
+        </div>
+
+        <!-- Bộ chuyển Chế độ học + Nút Sáng/Tối -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Chế độ học">
+            <button id="btnModePractice" type="button"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+              Ôn tập
+            </button>
+            <button id="btnModeExam" type="button"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+              Thi thử
+            </button>
+          </div>
+
+          <button id="btnThemeToggle" type="button" title="Chuyển chế độ Sáng / Tối"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors">
+            <!-- Icon Mặt trời (hiện khi đang ở chế độ tối) -->
+            <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Icon Mặt trăng (hiện khi đang ở chế độ sáng) -->
+            <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh Tab chính: Làm bài / Tổng hợp đáp án -->
+      <div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tabQuiz" type="button"
+            class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Làm bài trắc nghiệm
+          </button>
+          <button id="tabSummary" type="button"
+            class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+            Tổng hợp Đáp án &amp; Giải thích
+          </button>
+        </div>
+
+        <div id="modeBadge" class="text-xs font-medium px-3 py-1 rounded-full bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200 border border-brand-200 dark:border-brand-800">
+          Chế độ Ôn tập: Chọn đáp án để chấm ngay
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== NỘI DUNG CHÍNH ===================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- Thanh Thống kê thời gian thực -->
+    <section aria-label="Thống kê kết quả" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Đã làm</div>
+        <div class="mt-1 flex items-baseline gap-1">
+          <span id="statAnswered" class="text-xl sm:text-2xl font-extrabold text-brand-900 dark:text-white">0</span>
+          <span class="text-xs font-semibold text-slate-400">/ 66</span>
+        </div>
+        <div class="mt-2 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="statProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Số câu Đúng</div>
+        <div id="statCorrect" class="mt-1 text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+        <div class="mt-1 text-[11px] text-slate-400">Trả lời chính xác</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Số câu Sai</div>
+        <div id="statWrong" class="mt-1 text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+        <div class="mt-1 text-[11px] text-slate-400">Cần ôn lại</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Điểm hệ 10</div>
+        <div id="statScore" class="mt-1 text-xl sm:text-2xl font-extrabold text-brand-700 dark:text-brand-400">0.00</div>
+        <div class="mt-1 text-[11px] text-slate-400">Thang điểm 10</div>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Độ chính xác</div>
+        <div id="statAccuracy" class="mt-1 text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+        <div class="mt-1 text-[11px] text-slate-400">Trên số câu đã chấm</div>
+      </div>
+    </section>
+
+    <!-- Banner thông báo khi đang lọc "Ôn lại câu sai" -->
+    <div id="wrongReviewBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-amber-900 dark:text-amber-200 text-sm font-medium">
+        <svg class="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span id="wrongReviewText">Đang ở chế độ Ôn lại các câu sai.</span>
+      </div>
+      <button id="btnExitWrongReview" type="button"
+        class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-amber-600 hover:bg-amber-700 text-white transition-colors">
+        Quay lại toàn bộ 66 câu
+      </button>
+    </div>
+
+    <!-- ===================== VIEW 1: LÀM BÀI TRẮC NGHIỆM ===================== -->
+    <section id="viewQuiz" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Cột trái (8 phần): Thẻ Câu hỏi chính -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Header thẻ câu hỏi -->
+          <div class="px-4 sm:px-6 py-4 bg-gradient-to-r from-brand-900 to-brand-800 text-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="questionPositionBadge" class="px-3 py-1 rounded-lg bg-white/15 text-xs sm:text-sm font-bold">
+                Câu 1 / 66
+              </span>
+              <span id="questionOriginalId" class="text-xs text-brand-200 font-medium">
+                (Mã gốc: Câu 1)
+              </span>
+            </div>
+            <div id="questionStatusPill" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white">
+              Chưa làm
+            </div>
+          </div>
+
+          <!-- Nội dung câu hỏi & 4 đáp án -->
+          <div class="p-4 sm:p-6">
+            <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+              Đang tải câu hỏi...
+            </h2>
+
+            <div id="optionsContainer" class="mt-5 space-y-3">
+              <!-- Các nút đáp án A/B/C/D sẽ được render bằng JS -->
+            </div>
+
+            <!-- Hộp Giải thích (hiện khi chấm ngay hoặc sau khi nộp bài thi thử) -->
+            <div id="explanationBox" class="hidden mt-5 rounded-2xl p-4 border transition-all">
+              <div class="flex items-start gap-3">
+                <div id="explanationIcon" class="mt-0.5 shrink-0"></div>
+                <div class="space-y-1 text-sm leading-relaxed">
+                  <div id="explanationTitle" class="font-bold"></div>
+                  <p id="explanationText" class="text-slate-700 dark:text-slate-200"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer điều hướng Trước / Sau / Nộp bài -->
+          <div class="px-4 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button id="btnPrev" type="button"
+              class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm flex items-center gap-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Câu trước
+            </button>
+
+            <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              Phím tắt:
+              <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">→</kbd>
+              chuyển câu •
+              <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">A-D</kbd>
+              chọn đáp án
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button id="btnSubmitExamPrimary" type="button"
+                class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-colors">
+                Nộp bài thi
+              </button>
+              <button id="btnNext" type="button"
+                class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                Câu tiếp
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải (4 phần): Tiện ích & Bảng danh mục 66 câu -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- Hộp Tiện ích ôn thi -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-brand-900 dark:text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            Tiện ích ôn thi
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
+            <button id="btnSubmitExamSide" type="button"
+              class="hidden w-full px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Nộp bài &amp; Chấm điểm
+            </button>
+
+            <button id="btnReviewWrong" type="button"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Ôn lại câu sai
+            </button>
+
+            <div class="grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-1">
+              <button id="btnShuffle" type="button"
+                class="px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-200 border border-brand-200 dark:border-brand-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h5l2 3m0 0l2-3h7m-9 3v12m0 0l-2-3m2 3l2-3" />
+                </svg>
+                Trộn câu hỏi
+              </button>
+
+              <button id="btnReset" type="button"
+                class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Làm lại
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng danh mục 66 câu hỏi -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-brand-900 dark:text-white">
+              Danh mục câu hỏi (<span id="gridCountLabel">66</span>)
+            </h3>
+            <span class="text-xs text-slate-400">Bấm để nhảy nhanh</span>
+          </div>
+
+          <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-11 lg:grid-cols-6 gap-1.5 max-h-80 overflow-y-auto pr-1">
+            <!-- Các ô số 1-66 sẽ được render bằng JS -->
+          </div>
+
+          <!-- Chú thích màu trạng thái -->
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm
+            </span>
+            <span id="legendSelected" class="hidden inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Đã chọn
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai
+            </span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===================== VIEW 2: TỔNG HỢP ĐÁP ÁN & GIẢI THÍCH ===================== -->
+    <section id="viewSummary" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-brand-900 dark:text-white">
+              Bảng tổng hợp Đáp án &amp; Giải thích (66 câu)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Tra cứu nhanh đáp án chuẩn, so sánh với kết quả đã chọn và tìm kiếm theo từ khóa.
+            </p>
+          </div>
+
+          <!-- Ô tìm kiếm từ khóa -->
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="summarySearchInput" type="text" placeholder="Tìm câu hỏi, đáp án, từ khóa..."
+              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button id="btnClearSearch" type="button" title="Xóa từ khóa"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc trạng thái -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-filter="all" type="button" class="summary-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Tất cả (<span id="countAll">66</span>)
+          </button>
+          <button data-filter="wrong" type="button" class="summary-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Chỉ câu sai (<span id="countWrong">0</span>)
+          </button>
+          <button data-filter="correct" type="button" class="summary-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Chỉ câu đúng (<span id="countCorrect">0</span>)
+          </button>
+          <button data-filter="unanswered" type="button" class="summary-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Chưa làm (<span id="countUnanswered">66</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách 66 câu tổng hợp -->
+      <div id="summaryList" class="space-y-3">
+        <!-- Các thẻ câu hỏi tổng hợp sẽ được render bằng JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== HỘP THOẠI TÙY CHỈNH (MODAL) ===================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+        <div class="space-y-1">
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white"></h3>
+          <div id="modalBody" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+        </div>
+      </div>
+      <div id="modalActions" class="flex flex-wrap items-center justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================== THÔNG BÁO NHANH (TOAST) ===================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- ===================== MÃ JAVASCRIPT CHÍNH ===================== -->
+  <script>
+    /**
+     * NGÂN HÀNG DỮ LIỆU ĐẦY ĐỦ 66 CÂU HỎI - CHƯƠNG 1 (TN_C1.pdf)
+     * Bảo toàn nguyên văn câu hỏi, 4 phương án A/B/C/D, đáp án chuẩn và giải thích ngắn gọn.
+     */
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        question: 'Đặc trưng nào mô tả một dự án là "nỗ lực tạm thời"?',
+        options: {
+          A: 'Dự án tạo ra sản phẩm độc nhất, không lặp lại những sản phẩm đã thực hiện.',
+          B: 'Dự án luôn có một ngày bắt đầu và một ngày kết thúc xác định.',
+          C: 'Dự án đòi hỏi sự tham gia, phối hợp của nhiều bên liên quan.',
+          D: 'Dự án luôn bị giới hạn bởi ngân sách được duyệt.'
+        },
+        answer: 'B',
+        explanation: 'Tính "tạm thời" nghĩa là mọi dự án đều có thời điểm bắt đầu và thời điểm kết thúc xác định, không kéo dài vô tận.'
+      },
+      {
+        id: 2,
+        question: 'Hãy liệt kê 4 giai đoạn tiêu biểu của vòng đời một dự án sản xuất công nghiệp.',
+        options: {
+          A: 'Bắt đầu, Lập kế hoạch, Thực thi nhiệm vụ, Giám sát.',
+          B: 'Chuẩn bị, Đầu tư, Vận hành, Bảo trì.',
+          C: 'Xây dựng ý tưởng, Phát triển, Triển khai, Kết thúc.',
+          D: 'Thiết kế, Thi công, Nghiệm thu, Bàn giao và khai thác.'
+        },
+        answer: 'C',
+        explanation: '4 giai đoạn tiêu biểu của vòng đời dự án gồm: Xây dựng ý tưởng, Phát triển, Triển khai và Kết thúc.'
+      },
+      {
+        id: 3,
+        question: 'Mô tả nào đúng nhất về mức độ chi phí và yêu cầu nhân lực trong giai đoạn "Triển khai" của dự án?',
+        options: {
+          A: 'Ở mức thấp nhất.',
+          B: 'Bắt đầu tăng dần.',
+          C: 'Ở mức cao nhất.',
+          D: 'Giảm dần về không.'
+        },
+        answer: 'C',
+        explanation: 'Giai đoạn triển khai tập trung hầu hết hoạt động thi công, sản xuất chính nên mức tiêu tốn chi phí và nhân lực đạt đỉnh cao nhất.'
+      },
+      {
+        id: 4,
+        question: 'Trách nhiệm cung cấp các nguồn lực (vốn, tài sản, đất đai) cho dự án thuộc về chủ thể nào?',
+        options: {
+          A: 'Nhà thầu.',
+          B: 'Đơn vị tư vấn.',
+          C: 'Cơ quan quản lý nhà nước.',
+          D: 'Chủ đầu tư.'
+        },
+        answer: 'D',
+        explanation: 'Chủ đầu tư là chủ sở hữu vốn hoặc người được giao quản lý vốn, chịu trách nhiệm huy động và cung cấp nguồn lực cho dự án.'
+      },
+      {
+        id: 5,
+        question: 'Hãy nhắc lại một trong những nhiệm vụ cơ bản của Chủ đầu tư đối với dự án có xây dựng công trình.',
+        options: {
+          A: 'Trực tiếp đổ bê tông móng.',
+          B: 'Đền bù, giải phóng mặt bằng.',
+          C: 'Cung cấp bảo hộ lao động cho công nhân.',
+          D: 'Soạn thảo hợp đồng lao động cho nhà thầu.'
+        },
+        answer: 'B',
+        explanation: 'Chủ đầu tư chịu trách nhiệm chuẩn bị mặt bằng, đền bù giải phóng mặt bằng để bàn giao cho nhà thầu thi công.'
+      },
+      {
+        id: 6,
+        question: 'Theo sơ đồ vòng đời dự án, tại giai đoạn nào thì khả năng ảnh hưởng của các chủ thể tới đặc tính sản phẩm và chi phí cuối cùng là cao nhất?',
+        options: {
+          A: 'Giai đoạn triển khai thực hiện dự án.',
+          B: 'Giai đoạn kết thúc.',
+          C: 'Giai đoạn phát triển.',
+          D: 'Giai đoạn xây dựng ý tưởng.'
+        },
+        answer: 'D',
+        explanation: 'Ở giai đoạn xây dựng ý tưởng, các quyết định lớn về quy mô và thiết kế chưa chốt nên khả năng tác động cao nhất với chi phí thay đổi thấp nhất.'
+      },
+      {
+        id: 7,
+        question: 'Trình bày chức năng chính của Nhà thầu trong một dự án.',
+        options: {
+          A: 'Phê duyệt thiết kế kỹ thuật và dự toán chi tiết của dự án.',
+          B: 'Đánh giá tác động môi trường của dự án.',
+          C: 'Thực hiện công việc của dự án theo hợp đồng đã ký với chủ đầu tư.',
+          D: 'Lập báo cáo nghiên cứu khả thi để trình cấp có thẩm quyền phê duyệt.'
+        },
+        answer: 'C',
+        explanation: 'Nhà thầu là đơn vị trực tiếp thực hiện thi công, cung cấp hàng hóa hoặc dịch vụ theo đúng hợp đồng đã ký kết với chủ đầu tư.'
+      },
+      {
+        id: 8,
+        question: 'Hoạt động chính diễn ra trong giai đoạn "Phát triển" của dự án là gì?',
+        options: {
+          A: 'Tổ chức bàn giao sản phẩm cuối cùng cho khách hàng hoặc đối tác.',
+          B: 'Lựa chọn cơ hội đầu tư và đánh giá sơ bộ.',
+          C: 'Tuyển nhân sự vận hành và đào tạo.',
+          D: 'Lập kế hoạch tổng thể, thiết kế chi tiết và dự toán ngân sách.'
+        },
+        answer: 'D',
+        explanation: 'Giai đoạn phát triển (lập kế hoạch) tập trung vào lập kế hoạch tổng thể, thiết kế kỹ thuật chi tiết và dự toán ngân sách.'
+      },
+      {
+        id: 9,
+        question: 'Liệt kê một trong những công việc mà đơn vị Tư vấn quản lý dự án có thể thực hiện thay mặt chủ đầu tư.',
+        options: {
+          A: 'Quyết định cuối cùng về việc dừng hay tiếp tục dự án.',
+          B: 'Cung cấp vốn đối ứng cho dự án.',
+          C: 'Giám sát các nhà thầu và quản lý thay đổi.',
+          D: 'Ký kết các hợp đồng vay vốn ngân hàng.'
+        },
+        answer: 'C',
+        explanation: 'Đơn vị tư vấn QLDA được ủy quyền hỗ trợ chủ đầu tư điều phối, giám sát các nhà thầu và kiểm soát thay đổi trong quá trình thực hiện.'
+      },
+      {
+        id: 10,
+        question: 'Giai đoạn "Kết thúc" vòng đời dự án được mô tả bao gồm công việc nào?',
+        options: {
+          A: 'Khởi động các hoạt động marketing, truyền thông và quảng bá sản phẩm.',
+          B: 'Giải quyết các vấn đề còn lại và chuyển giao các sản phẩm cuối cùng.',
+          C: 'Huy động vốn và nguồn lực cho dự án.',
+          D: 'Lựa chọn nhà thầu chính.'
+        },
+        answer: 'B',
+        explanation: 'Giai đoạn kết thúc bao gồm nghiệm thu, giải quyết các tồn đọng, thanh lý hợp đồng và bàn giao sản phẩm cuối cùng.'
+      },
+      {
+        id: 11,
+        question: 'Theo Viện Nghiên cứu Quản lý dự án Quốc tế (PMI), dự án là một nỗ lực tạm thời được thực hiện để tạo ra:',
+        options: {
+          A: 'Một sản phẩm hoặc dịch vụ duy nhất.',
+          B: 'Một dòng sản phẩm hoặc dịch vụ hàng loạt.',
+          C: 'Một hoạt động kinh doanh liên tục.',
+          D: 'Một sự cố gắng liên tục, tiếp diễn.'
+        },
+        answer: 'A',
+        explanation: 'Theo định nghĩa chuẩn của PMI, dự án là nỗ lực tạm thời nhằm tạo ra một sản phẩm, dịch vụ hoặc kết quả duy nhất.'
+      },
+      {
+        id: 12,
+        question: 'Mục tiêu cơ bản của quản lý dự án thể hiện ở chỗ các công việc phải được hoàn thành theo yêu cầu, đảm bảo chất lượng, trong phạm vi chi phí được duyệt, đúng thời gian và giữ cho:',
+        options: {
+          A: 'Đảm bảo cho lợi nhuận cần đạt được tối đa.',
+          B: 'Phạm vi dự án không thay đổi.',
+          C: 'Rủi ro ở mức thấp nhất.',
+          D: 'Nguồn vốn dồi dào.'
+        },
+        answer: 'B',
+        explanation: 'Mục tiêu cơ bản của QLDA là hoàn thành đúng chất lượng, chi phí, thời gian và kiểm soát giữ phạm vi dự án không bị thay đổi ngoài kế hoạch.'
+      },
+      {
+        id: 13,
+        question: 'Hai đặc tính cơ bản của dự án theo PMI là gì?',
+        options: {
+          A: 'Vĩnh viễn và lặp lại.',
+          B: 'Tạm thời và duy nhất.',
+          C: 'Chi phí thấp và rủi ro cao.',
+          D: 'Dài hạn và phức tạp.'
+        },
+        answer: 'B',
+        explanation: 'Theo PMI, dự án có hai đặc tính cốt lõi là tính tạm thời (có điểm đầu/cuối) và tính duy nhất (sản phẩm/kết quả độc đáo).'
+      },
+      {
+        id: 14,
+        question: 'Theo TCVN ISO 9000: 2000, dự án là một quá trình đơn nhất, bao gồm cả các ràng buộc về:',
+        options: {
+          A: 'Thời gian, chi phí, và nguồn lực.',
+          B: 'Năng suất, chất lượng, và công nghệ.',
+          C: 'Đổi mới, phát triển, và kinh tế.',
+          D: 'Thị trường, nhân sự, và pháp lý.'
+        },
+        answer: 'A',
+        explanation: 'TCVN ISO 9000:2000 định nghĩa dự án là một quá trình đơn nhất chịu các ràng buộc về thời gian, chi phí và nguồn lực.'
+      },
+      {
+        id: 15,
+        question: '“Quản lý theo dự án” có ý nghĩa gì?',
+        options: {
+          A: 'Gắn quản lý với mục tiêu, giới hạn bởi thời gian – chi phí – chất lượng.',
+          B: 'Công tác tổ chức quản lý không phụ thuộc vào kết quả đạt được của dự án.',
+          C: 'Quản lý theo chức năng phòng ban.',
+          D: 'Không cần xác định mục tiêu cụ thể.'
+        },
+        answer: 'A',
+        explanation: 'Quản lý theo dự án tập trung tổ chức và điều hành hướng đến mục tiêu cụ thể trong giới hạn thời gian, chi phí và chất lượng.'
+      },
+      {
+        id: 16,
+        question: 'Theo quy luật vòng đời dự án, chi phí và nhân lực thường:',
+        options: {
+          A: 'Cao nhất lúc bắt đầu.',
+          B: 'Thấp dần cho đến khi dự án kết thúc.',
+          C: 'Tăng cao ở giữa, giảm khi kết thúc.',
+          D: 'Luôn ổn định trong suốt vòng đời dự án.'
+        },
+        answer: 'C',
+        explanation: 'Chi phí và nhân lực thấp ở giai đoạn đầu, tăng đạt đỉnh ở giai đoạn giữa (triển khai) rồi giảm nhanh khi bước vào giai đoạn kết thúc.'
+      },
+      {
+        id: 17,
+        question: 'Tổ chức dự án được đặc trưng bởi:',
+        options: {
+          A: 'Cấu trúc ổn định lâu dài.',
+          B: 'Một hình thức tạm thời, giải thể khi dự án kết thúc.',
+          C: 'Hoạt động song song với phòng ban chức năng vĩnh viễn.',
+          D: 'Không cần nhân lực chuyên trách.'
+        },
+        answer: 'B',
+        explanation: 'Do dự án có thời hạn hữu hạn nên bộ máy tổ chức dự án mang tính tạm thời và sẽ giải thể khi dự án hoàn thành.'
+      },
+      {
+        id: 18,
+        question: 'Một trong các đặc trưng cơ bản của dự án là:',
+        options: {
+          A: 'Không giới hạn thời gian.',
+          B: 'Có thời gian bắt đầu và kết thúc xác định.',
+          C: 'Có nhiều sản phẩm được sản xuất hàng loạt.',
+          D: 'Lặp lại nhiều lần.'
+        },
+        answer: 'B',
+        explanation: 'Dự án luôn có tính tạm thời, tức là có mốc thời gian bắt đầu và kết thúc xác định rõ ràng.'
+      },
+      {
+        id: 19,
+        question: 'Tiêu chí nào sau đây được sử dụng để phân loại dự án?',
+        options: {
+          A: 'Theo quy mô dự án.',
+          B: 'Theo sở thích của người quản lý.',
+          C: 'Theo số lượng nhân viên tham gia.',
+          D: 'Theo múi giờ thực hiện.'
+        },
+        answer: 'A',
+        explanation: 'Dự án thường được phân loại theo các tiêu chí khách quan như quy mô (lớn, vừa, nhỏ), lĩnh vực, nguồn vốn hoặc tính chất đầu tư.'
+      },
+      {
+        id: 20,
+        question: 'Đặc tính "Tạm thời" của một dự án có nghĩa là gì?',
+        options: {
+          A: 'Dự án có thể bị hủy bỏ bất cứ lúc nào.',
+          B: 'Sản phẩm của dự án chỉ có giá trị sử dụng trong một thời gian ngắn.',
+          C: 'Mọi dự án đều có điểm bắt đầu và kết thúc xác định.',
+          D: 'Dự án không phải là một cố gắng liên tục, tiếp diễn.'
+        },
+        answer: 'C',
+        explanation: 'Tính "tạm thời" nhấn mạnh mọi dự án đều có điểm bắt đầu và điểm kết thúc xác định (không có nghĩa là ngắn hạn hay sản phẩm mau hỏng).'
+      },
+      {
+        id: 21,
+        question: 'Quản lý dự án bao gồm mấy nội dung chủ yếu?',
+        options: {
+          A: '2 (Lập kế hoạch và Giám sát).',
+          B: '3 (Lập kế hoạch, Điều phối thực hiện và Giám sát).',
+          C: '4 (Lập kế hoạch, Tổ chức, Lãnh đạo, Kiểm tra).',
+          D: '5 (Tài chính, Công tác nhân sự, Marketing, Sản xuất, R&D).'
+        },
+        answer: 'B',
+        explanation: 'Theo giáo trình Quản lý dự án, có 3 nội dung/giai đoạn chủ yếu: Lập kế hoạch, Điều phối thực hiện và Giám sát dự án.'
+      },
+      {
+        id: 22,
+        question: 'Vòng đời của một dự án đôi khi rất lớn nếu ta lấy thời điểm cuối là:',
+        options: {
+          A: 'Thời điểm công trình hết niên hạn sử dụng.',
+          B: 'Thời điểm dự án bị chấm dứt.',
+          C: 'Thời điểm mục tiêu dự án đã đạt được kết quả cuối cùng.',
+          D: 'Thời điểm kết thúc hợp đồng thi công của dự án.'
+        },
+        answer: 'A',
+        explanation: 'Nếu tính mở rộng cả giai đoạn khai thác vận hành đến khi công trình hết niên hạn sử dụng (thanh lý) thì vòng đời dự án có thể kéo dài hàng chục năm.'
+      },
+      {
+        id: 23,
+        question: 'Đâu là một trong những đặc trưng cơ bản của một dự án?',
+        options: {
+          A: 'Sản phẩm của dự án mang tính sản xuất hàng loạt, đồng nhất.',
+          B: 'Dự án không bị giới hạn bởi các nguồn lực.',
+          C: 'Dự án có chu kỳ riêng và thời gian tồn tại hữu hạn.',
+          D: 'Dự án chỉ liên quan đến một bên duy nhất là chủ đầu tư.'
+        },
+        answer: 'C',
+        explanation: 'Mỗi dự án có một vòng đời/chu kỳ riêng biệt và thời gian tồn tại hữu hạn (có điểm bắt đầu và kết thúc).'
+      },
+      {
+        id: 24,
+        question: 'Chủ thể nào chịu trách nhiệm toàn diện về dự án?',
+        options: {
+          A: 'Nhà thầu.',
+          B: 'Chủ đầu tư.',
+          C: 'Nhà cung cấp.',
+          D: 'Người sử dụng.'
+        },
+        answer: 'B',
+        explanation: 'Chủ đầu tư là người quyết định đầu tư, cấp vốn và chịu trách nhiệm toàn diện về hiệu quả cũng như kết quả cuối cùng của dự án.'
+      },
+      {
+        id: 25,
+        question: 'Sản phẩm của dự án có đặc trưng gì?',
+        options: {
+          A: 'Được sản xuất hàng loạt.',
+          B: 'Có tính lặp đi lặp lại.',
+          C: 'Mang tính độc đáo.',
+          D: 'Không có giá trị kinh tế.'
+        },
+        answer: 'C',
+        explanation: 'Sản phẩm hoặc dịch vụ của dự án mang tính đơn chiếc, độc đáo, khác biệt so với sản xuất hàng loạt lặp đi lặp lại.'
+      },
+      {
+        id: 26,
+        question: 'Hãy giải thích tại sao khả năng ảnh hưởng đến chi phí cuối cùng của dự án lại giảm mạnh khi dự án chuyển từ giai đoạn ý tưởng sang giai đoạn triển khai.',
+        options: {
+          A: 'Vì khi triển khai, các quyết định lớn về quy mô, công nghệ đã được chốt, mọi thay đổi sau đó đều rất tốn kém để thực hiện.',
+          B: 'Vì chủ đầu tư có thẩm quyền giao toàn bộ quyền hạn và trách nhiệm trong việc quyết định về chi phí dự án cho nhà thầu.',
+          C: 'Vì ngân sách dự án đã được chi tiêu gần hết trong giai đoạn đầu.',
+          D: 'Vì các yếu tố rủi ro về thị trường không còn tác động đến dự án.'
+        },
+        answer: 'A',
+        explanation: 'Sang giai đoạn triển khai, thiết kế và hợp đồng đã cố định; mọi điều chỉnh lúc này đều phải phá dỡ, sửa đổi thực tế nên chi phí rất lớn.'
+      },
+      {
+        id: 27,
+        question: 'So sánh mục tiêu quản lý dự án chính giữa Chủ đầu tư và Nhà thầu.',
+        options: {
+          A: 'Cả hai đều chỉ nhắm đến mục tiêu tối đa hóa lợi nhuận cho riêng mình.',
+          B: 'Chủ đầu tư quản lý để đạt mục tiêu tổng thể (hiệu quả đầu tư), trong khi Nhà thầu quản lý để hoàn thành phần việc theo hợp đồng (lợi nhuận gói thầu).',
+          C: 'Chủ đầu tư sẽ thường chỉ quan tâm đến chất lượng sản phẩm và các yếu tố có lợi về chi phí, còn Nhà thầu chỉ quan tâm đến tiến độ và an toàn lao động.',
+          D: 'Không có sự khác biệt, mục tiêu quản lý của họ là hoàn toàn giống nhau.'
+        },
+        answer: 'B',
+        explanation: 'Chủ đầu tư hướng tới hiệu quả tổng thể của toàn dự án, còn Nhà thầu tập trung hoàn thành đúng phần việc hợp đồng để tối ưu lợi nhuận gói thầu.'
+      },
+      {
+        id: 28,
+        question: 'Ý nghĩa của việc xem xét "điểm dừng" (gate) khi kết thúc mỗi giai đoạn trong vòng đời dự án là gì?',
+        options: {
+          A: 'Để thanh lý hợp đồng và tìm kiếm những đối tác mới đủ năng lực, trình độ cho các giai đoạn phát triển sau.',
+          B: 'Để tổ chức ăn mừng và khen thưởng đội ngũ dự án.',
+          C: 'Để đánh giá lại hiệu quả, rủi ro và quyết định có nên đầu tư nguồn lực để tiếp tục thực hiện.',
+          D: 'Đây chỉ là một thủ tục hành chính không có nhiều ý nghĩa thực tế.'
+        },
+        answer: 'C',
+        explanation: 'Điểm dừng (stage-gate) giúp rà soát kết quả, đánh giá rủi ro và hiệu quả để quyết định đi tiếp, điều chỉnh hay dừng dự án kịp thời.'
+      },
+      {
+        id: 29,
+        question: 'Phân biệt sự khác nhau cơ bản giữa "dự án" và "hoạt động tác nghiệp" của một công ty.',
+        options: {
+          A: 'Dự án có tính chất lặp lại thường xuyên và theo yêu cầu hàng ngày, còn hoạt động tác nghiệp là tức thời và không cố định.',
+          B: 'Dự án có điểm bắt đầu và kết thúc rõ ràng để tạo ra sản phẩm duy nhất, còn hoạt động tác nghiệp thì diễn ra liên tục.',
+          C: 'Dự án luôn có quy mô nhỏ hơn hoạt động tác nghiệp.',
+          D: 'Dự án không tạo ra lợi nhuận, còn hoạt động tác nghiệp thì có.'
+        },
+        answer: 'B',
+        explanation: 'Dự án mang tính tạm thời nhằm tạo ra kết quả duy nhất; trong khi hoạt động tác nghiệp diễn ra liên tục, lặp lại để duy trì vận hành doanh nghiệp.'
+      },
+      {
+        id: 30,
+        question: 'Giải thích tại sao một chủ đầu tư có năng lực tài chính mạnh vẫn có thể cần thuê một đơn vị Tư vấn quản lý dự án chuyên nghiệp.',
+        options: {
+          A: 'Vì hệ thống văn bản pháp luật hiện hành yêu cầu bắt buộc mọi dự án đều cần phải thuê đơn vị tư vấn, chủ đầu tư không được tự quản lý dự án.',
+          B: 'Vì nhà thầu chỉ làm việc nếu có đơn vị tư vấn giám sát.',
+          C: 'Vì chủ đầu tư có thể không có đủ kinh nghiệm, chuyên môn hoặc nguồn lực nhân sự để quản lý một dự án phức tạp.',
+          D: 'Vì đơn vị tư vấn sẽ chịu toàn bộ rủi ro thay cho chủ đầu tư.'
+        },
+        answer: 'C',
+        explanation: 'Có tiềm lực tài chính không đồng nghĩa với việc chủ đầu tư có đủ chuyên môn sâu, kinh nghiệm và nhân lực chuyên trách để điều hành dự án phức tạp.'
+      },
+      {
+        id: 31,
+        question: 'Khái quát hóa mối quan hệ giữa các giai đoạn trong vòng đời dự án.',
+        options: {
+          A: 'Các giai đoạn vận hành trong vòng đời dự án là độc lập, không ảnh hưởng lẫn nhau.',
+          B: 'Kết quả và quyết định của giai đoạn trước là đầu vào cho giai đoạn tiếp theo.',
+          C: 'Các giai đoạn có thể hoán đổi thứ tự thực hiện cho nhau.',
+          D: 'Chỉ có giai đoạn triển khai là quan trọng nhất, các giai đoạn khác là thứ yếu.'
+        },
+        answer: 'B',
+        explanation: 'Các giai đoạn trong vòng đời dự án liên kết chặt chẽ theo trình tự logic: sản phẩm và quyết định phê duyệt của giai đoạn trước là đầu vào cho giai đoạn sau.'
+      },
+      {
+        id: 32,
+        question: 'Tại sao việc quản lý dự án tốt lại giúp Nhà thầu "hạ giá thành"?',
+        options: {
+          A: 'Vì họ có thể yêu cầu chủ đầu tư trả thêm tiền.',
+          B: 'Vì họ có thể sử dụng vật liệu rẻ tiền, kém chất lượng.',
+          C: 'Vì quản lý tốt giúp tối ưu hóa việc sử dụng nguồn lực (nhân công, máy móc, vật tư), tránh lãng phí và sai sót.',
+          D: 'Vì họ được miễn giảm thuế trong điều kiện quản lý dự án tốt và mang lại nhiều lợi nhuận kinh tế.'
+        },
+        answer: 'C',
+        explanation: 'Quản lý hiệu quả giúp bố trí nhân công, máy móc, vật tư hợp lý, hạn chế thời gian chờ đợi, giảm sai sót phải làm lại nên trực tiếp hạ giá thành.'
+      },
+      {
+        id: 33,
+        question: 'Phân biệt vai trò của Ban Quản lý dự án (đại diện Chủ đầu tư) và đơn vị Tư vấn quản lý dự án.',
+        options: {
+          A: 'Ban QLDA là tổ chức của chủ đầu tư, còn đơn vị tư vấn là một pháp nhân độc lập được thuê ngoài.',
+          B: 'Ban QLDA chỉ làm việc trên giấy tờ, còn đơn vị tư vấn làm việc tại hiện trường.',
+          C: 'Ban QLDA chịu trách nhiệm về vốn và đóng vai trò là cơ quan quản lý toàn bộ dự án, còn đơn vị tư vấn chịu trách nhiệm về kỹ thuật.',
+          D: 'Không có sự khác biệt, đây là hai tên gọi khác nhau của cùng một chủ thể.'
+        },
+        answer: 'A',
+        explanation: 'Ban QLDA là tổ chức trực thuộc do chủ đầu tư thành lập để đại diện điều hành; còn đơn vị Tư vấn QLDA là pháp nhân độc lập được thuê qua hợp đồng.'
+      },
+      {
+        id: 34,
+        question: 'Hãy giải thích mối quan hệ nghịch biến giữa "Rủi ro" và "Chi phí cho các thay đổi" trong vòng đời dự án.',
+        options: {
+          A: 'Khi rủi ro cao thì chi phí thay đổi thấp, và ngược lại.',
+          B: 'Khi dự án mới bắt đầu, rủi ro cao nhưng chi phí để thay đổi một quyết định còn thấp. Càng về sau, rủi ro giảm nhưng chi phí thay đổi lại rất cao.',
+          C: 'Rủi ro và chi phí là hai yếu tố song hành, nếu có thay đổi thì cả hai sẽ luôn tăng hoặc giảm đồng thời cùng nhau, đảm bảo tính liên thông và đồng bộ.',
+          D: 'Hai yếu tố này không có mối liên hệ nào với nhau trong vòng đời dự án.'
+        },
+        answer: 'B',
+        explanation: 'Ban đầu thông tin ít nên rủi ro cao nhưng sửa trên giấy ít tốn kém; càng về cuối dự án càng rõ (rủi ro giảm) nhưng thay đổi thực tế lại cực kỳ tốn kém.'
+      },
+      {
+        id: 35,
+        question: 'Tại sao sản phẩm của dự án được coi là mang tính "đơn chiếc, độc đáo"?',
+        options: {
+          A: 'Vì mỗi dự án chỉ được tạo ra một sản phẩm duy nhất và sẽ không bao giờ được phép lặp lại quy trình đã thực hiện.',
+          B: 'Vì sản phẩm của dự án không phải là sản phẩm hàng loạt mà có tính khác biệt ở một khía cạnh nào đó.',
+          C: 'Vì chi phí để tạo ra sản phẩm dự án rất cao.',
+          D: 'Vì chỉ có những người có chuyên môn cao mới có thể tạo ra sản phẩm đó.'
+        },
+        answer: 'B',
+        explanation: 'Sản phẩm dự án không sản xuất hàng loạt đại trà mà luôn có điểm khác biệt riêng về thiết kế, địa điểm, yêu cầu hoặc hoàn cảnh thực hiện.'
+      },
+      {
+        id: 36,
+        question: 'Mối quan hệ giữa 3 mục tiêu cơ bản (thời gian, chi phí, chất lượng) của quản lý dự án là gì?',
+        options: {
+          A: 'Chúng hoàn toàn độc lập với nhau.',
+          B: 'Để đạt kết quả tốt đối với một mục tiêu thường phải "hy sinh" một hoặc hai mục tiêu kia.',
+          C: 'Cả ba mục tiêu luôn tỷ lệ thuận với nhau, cải thiện một yếu tố sẽ tự động cải thiện các yếu tố còn lại.',
+          D: 'Chỉ có chi phí và thời gian là có quan hệ với nhau, chất lượng là một yếu tố riêng biệt.'
+        },
+        answer: 'B',
+        explanation: 'Ba mục tiêu tạo thành "tam giác ràng buộc", tác động qua lại và thường phải đánh đổi (ví dụ: rút ngắn thời gian thường phải tăng chi phí hoặc giảm chất lượng).'
+      },
+      {
+        id: 37,
+        question: 'Mâu thuẫn giữa nhà quản lý dự án và các phòng ban chức năng thường nảy sinh về những vấn đề nào sau đây?',
+        options: {
+          A: 'Tuyển dụng nhân sự, thay đổi quy trình công nghệ và phân bổ lợi nhuận.',
+          B: 'Nhân sự, chi phí, thời gian và mức độ thỏa mãn các yêu cầu kỹ thuật.',
+          C: 'Thời gian, chi phí, và quyền lực.',
+          D: 'Phạm vi, chất lượng, và tính ổn định của tổ chức.'
+        },
+        answer: 'B',
+        explanation: 'Khi phối hợp giữa dự án và phòng chức năng, mâu thuẫn thường xoay quanh 4 yếu tố chính: nhân sự, chi phí, thời gian và yêu cầu kỹ thuật.'
+      },
+      {
+        id: 38,
+        question: 'Hạn chế "phải giải quyết vấn đề hậu dự án" của quản lý theo dự án có nghĩa là gì?',
+        options: {
+          A: 'Sản phẩm của dự án thường có nhiều lỗi cần sửa chữa sau khi bàn giao.',
+          B: 'Cần phải thanh lý hợp đồng với tất cả các bên liên quan.',
+          C: 'Tiến hành phân công lại lao động, bố trí lại máy móc thiết bị sau khi dự án kết thúc.',
+          D: 'Phải tổ chức nghiệm thu, lập báo cáo tổng kết và đánh giá để rút kinh nghiệm cho các dự án sau.'
+        },
+        answer: 'C',
+        explanation: 'Khi dự án kết thúc và bộ máy dự án giải thể, doanh nghiệp phải xử lý vấn đề hậu dự án là sắp xếp lại việc làm cho nhân sự và điều chuyển máy móc thiết bị.'
+      },
+      {
+        id: 39,
+        question: 'Tại sao khả năng ảnh hưởng của chủ đầu tư tới đặc tính cuối cùng của sản phẩm lại cao nhất vào thời kỳ đầu của dự án?',
+        options: {
+          A: 'Vì ở giai đoạn đầu, các quyết định lớn về thiết kế, phạm vi có thể thay đổi với chi phí thấp.',
+          B: 'Vì ở giai đoạn đầu, chủ đầu tư có nhiều thời gian rảnh rỗi nhất.',
+          C: 'Vì ở giai đoạn sau, nhà thầu được ban quản lý dự án giao toàn quyền quyết định mọi thay đổi.',
+          D: 'Vì ở giai đoạn đầu, dự án có ít rủi ro nhất.'
+        },
+        answer: 'A',
+        explanation: 'Thời kỳ đầu dự án mới dừng ở ý tưởng và hồ sơ thiết kế nên chủ đầu tư dễ dàng định hình, thay đổi phạm vi/yêu cầu với chi phí thấp.'
+      },
+      {
+        id: 40,
+        question: 'Vai trò của tư vấn quản lý trong các dự án lớn là gì?',
+        options: {
+          A: 'Được chủ đầu tư giao thực hiện các công việc tư vấn và thiết kế kỹ thuật cho toàn bộ dự án.',
+          B: 'Thay mặt chủ đầu tư tác động tới tất cả các bên, buộc họ làm tròn trách nhiệm theo hợp đồng.',
+          C: 'Chỉ tham gia vào giai đoạn giám sát thi công.',
+          D: 'Cung cấp vốn và nguồn lực cho dự án.'
+        },
+        answer: 'B',
+        explanation: 'Đơn vị tư vấn QLDA thay mặt chủ đầu tư điều phối, giám sát và đôn đốc tất cả các bên tham gia thực hiện đúng nghĩa vụ hợp đồng.'
+      },
+      {
+        id: 41,
+        question: 'Tại sao nhà thầu phải nghiên cứu kỹ hồ sơ thiết kế trước khi thi công?',
+        options: {
+          A: 'Để nghiên cứu, phân tích và thay đổi thiết kế dự án nhằm giảm chi phí và nâng cao hiệu suất hoàn thành.',
+          B: 'Để hiểu và làm đúng thiết kế, đồng thời phát hiện sai sót để thông báo cho bên thiết kế và tư vấn.',
+          C: 'Để tự ý điều chỉnh thiết kế theo kinh nghiệm của mình.',
+          D: 'Để tính toán chính xác lợi nhuận sẽ thu được.'
+        },
+        answer: 'B',
+        explanation: 'Nhà thầu không được tự ý sửa thiết kế mà phải hiểu chính xác để thi công đúng, đồng thời phát hiện sớm bất hợp lý/sai sót để báo tư vấn và thiết kế xử lý.'
+      },
+      {
+        id: 42,
+        question: 'Tác dụng của việc quản lý theo dự án trong việc "tạo điều kiện phát hiện sớm những khó khăn" thể hiện như thế nào?',
+        options: {
+          A: 'Giúp dự án có thể dự báo và tránh được mọi rủi ro có thể xảy ra trong quá trình thực hiện.',
+          B: 'Cho phép điều chỉnh kịp thời những thay đổi hoặc điều kiện không dự đoán được.',
+          C: 'Loại bỏ hoàn toàn sự cần thiết của việc giám sát.',
+          D: 'Đảm bảo kế hoạch ban đầu không bao giờ bị thay đổi.'
+        },
+        answer: 'B',
+        explanation: 'Việc giám sát chặt tiến độ và mục tiêu giúp phát hiện sớm các khó khăn phát sinh để điều chỉnh kịp thời trước khi gây hậu quả lớn.'
+      },
+      {
+        id: 43,
+        question: 'Theo vòng đời dự án, xác suất hoàn thành dự án thành công là thấp nhất và rủi ro là cao nhất khi nào?',
+        options: {
+          A: 'Ở giai đoạn kết thúc.',
+          B: 'Khi bắt đầu thực hiện dự án.',
+          C: 'Ở giai đoạn phát triển.',
+          D: 'Sau khi đã có hồ sơ thiết kế kỹ thuật.'
+        },
+        answer: 'B',
+        explanation: 'Lúc bắt đầu dự án, thông tin ít nhất và độ bất định lớn nhất nên rủi ro cao nhất còn xác suất hoàn thành thành công thấp nhất.'
+      },
+      {
+        id: 44,
+        question: 'Vì sao dự án luôn tiềm ẩn mâu thuẫn giữa Giám đốc dự án và phòng ban chức năng?',
+        options: {
+          A: 'Cùng chia sẻ nguồn lực hạn chế.',
+          B: 'Không liên quan đến nhau.',
+          C: 'Dự án không cần nguồn lực.',
+          D: 'Phòng ban chức năng độc lập hoàn toàn.'
+        },
+        answer: 'A',
+        explanation: 'Dự án và các phòng chức năng thường phải cạnh tranh và chia sẻ chung nguồn lực hữu hạn (nhân lực, tài chính, thiết bị) của tổ chức.'
+      },
+      {
+        id: 45,
+        question: 'Đặc tính cốt lõi nào của dự án khiến nó luôn gắn liền với sự thay đổi?',
+        options: {
+          A: 'Vì dự án có sản phẩm duy nhất.',
+          B: 'Vì dự án thường thay đổi môi trường và tổ chức.',
+          C: 'Vì dự án luôn bị trì hoãn.',
+          D: 'Vì dự án không xác định được mục tiêu.'
+        },
+        answer: 'A',
+        explanation: 'Vì sản phẩm của dự án là duy nhất (chưa từng thực hiện giống hệt trước đó) nên quá trình triển khai không theo khuôn mẫu cố định và luôn gắn với sự thay đổi.'
+      },
+      {
+        id: 46,
+        question: 'Quản lý dự án khác với quản lý chức năng ở điểm nào?',
+        options: {
+          A: 'Quản lý chức năng có mục tiêu lâu dài, QLDA có mục tiêu tạm thời.',
+          B: 'Quản lý chức năng phụ thuộc vào diễn biến phát triển theo giai đoạn của dự án.',
+          C: 'QLDA không cần mục tiêu cụ thể.',
+          D: 'Cả hai đều giống nhau.'
+        },
+        answer: 'A',
+        explanation: 'Quản lý chức năng duy trì hoạt động ổn định, lâu dài; trong khi QLDA chỉ hướng tới mục tiêu tạm thời với thời hạn xác định.'
+      },
+      {
+        id: 47,
+        question: 'Yếu tố nào sau đây là nguyên nhân chính gây ra tính bất định và rủi ro của dự án?',
+        options: {
+          A: 'Dự án có nhiều bên hữu quan tham gia, dẫn đến tình trạng khó kiểm soát các vấn đề phát sinh.',
+          B: 'Khoảng cách lớn về thời gian giữa điểm bắt đầu và kết thúc, tiêu tốn các nguồn lực.',
+          C: 'Sản phẩm mang tính đơn chiếc, độc đáo.',
+          D: 'Dự án bị hạn chế bởi các nguồn lực khan hiếm.'
+        },
+        answer: 'B',
+        explanation: 'Theo giáo trình QLDA, khoảng cách thời gian dài giữa điểm bắt đầu và kết thúc cùng việc tiêu tốn lượng lớn nguồn lực là nguyên nhân chính tạo nên tính bất định và rủi ro cao.'
+      },
+      {
+        id: 48,
+        question: 'Tại sao quản lý dự án được coi là có tác dụng tạo điều kiện thuận lợi cho sự đàm phán trực tiếp giữa các bên liên quan?',
+        options: {
+          A: 'Vì nó giúp giải quyết các vấn đề liên quan đến chất lượng sản phẩm cuối cùng.',
+          B: 'Vì nó tăng cường sự hợp tác giữa các thành viên.',
+          C: 'Vì nó cung cấp một cơ chế giải quyết những bất đồng nảy sinh kịp thời.',
+          D: 'Vì nó giúp liên kết tất cả các hoạt động, công việc của dự án.'
+        },
+        answer: 'C',
+        explanation: 'QLDA thiết lập đầu mối phối hợp và cơ chế đàm phán trực tiếp giúp các bên liên quan giải quyết kịp thời các bất đồng phát sinh.'
+      },
+      {
+        id: 49,
+        question: 'Sản phẩm của dự án khác biệt so với quá trình sản xuất liên tục và gián đoạn ở khía cạnh nào?',
+        options: {
+          A: 'Sản phẩm của dự án là sản phẩm hàng loạt.',
+          B: 'Sản phẩm của dự án có tính khác biệt (độc đáo) ở một khía cạnh nào đó.',
+          C: 'Sản phẩm của dự án không cần đòi hỏi kỹ năng chuyên môn.',
+          D: 'Sản phẩm của dự án là một cố gắng liên tục, tiếp diễn nhằm đảm bảo chất lượng.'
+        },
+        answer: 'B',
+        explanation: 'Sản xuất liên tục/gián đoạn tạo ra sản phẩm hàng loạt giống nhau, còn sản phẩm của dự án luôn mang tính độc đáo, khác biệt ở một khía cạnh nhất định.'
+      },
+      {
+        id: 50,
+        question: 'Một dự án phần mềm đang trong giai đoạn "Triển khai", đã hoàn thành 80% công việc lập trình. Khách hàng (chủ đầu tư) yêu cầu thay đổi nền tảng công nghệ cốt lõi của hệ thống. Vận dụng kiến thức về vòng đời dự án, bạn hãy dự báo tác động chính của yêu cầu này.',
+        options: {
+          A: 'Yêu cầu này dễ dàng thực hiện và không ảnh hưởng đến chi phí.',
+          B: 'Dự án sẽ hoàn thành nhanh hơn do công nghệ mới tốt hơn.',
+          C: 'Yêu cầu này gây tăng chi phí và thời gian, có thể khiến dự án thất bại.',
+          D: 'Nhà thầu có thể thực hiện thay đổi này mà không cần thông báo cho chủ đầu tư.'
+        },
+        answer: 'C',
+        explanation: 'Ở giai đoạn triển khai (đã đạt 80%), chi phí thay đổi rất cao; đổi công nghệ cốt lõi buộc làm lại gần như toàn bộ, gây tăng mạnh chi phí, trễ tiến độ và dễ dẫn tới thất bại.'
+      },
+      {
+        id: 51,
+        question: 'Một công ty xây dựng (nhà thầu) đang thi công một cây cầu. Do mưa bão kéo dài, tiến độ bị chậm một tháng. Với vai trò là giám đốc dự án của nhà thầu, bạn cần áp dụng kỹ năng quản lý nào đầu tiên để giải quyết tình hình?',
+        options: {
+          A: 'Yêu cầu chủ đầu tư gia hạn hợp đồng ngay lập tức và tăng cường tài chính, nhân lực tới hỗ trợ đảm bảo tiến độ dự án.',
+          B: 'Đánh giá lại kế hoạch, tính toán các phương án bù tiến độ và thương lượng với chủ đầu tư/tư vấn về các ảnh hưởng.',
+          C: 'Tự ý cắt giảm một số hạng mục không quan trọng để bù lại thời gian.',
+          D: 'Đợi thời tiết tốt lên rồi tiếp tục làm việc như bình thường.'
+        },
+        answer: 'B',
+        explanation: 'Cần chủ động rà soát kế hoạch, lập phương án bù tiến độ hợp lý và thương lượng minh bạch với chủ đầu tư/tư vấn về tác động bất khả kháng do thiên tai.'
+      },
+      {
+        id: 52,
+        question: 'Một chủ đầu tư muốn xây dựng một nhà máy và đã thành lập Ban Quản lý dự án. Hiện tại dự án đang ở giai đoạn "Xây dựng ý tưởng". Ban QLDA cần xây dựng hoạt động nào là quan trọng nhất lúc này?',
+        options: {
+          A: 'Xây dựng kế hoạch mời thầu chi tiết cho gói thầu thi công.',
+          B: 'Xây dựng chi tiết quy trình thực hiện dự án, quy trình nghiệm thu, bàn giao sản phẩm và nắm bắt chặt chẽ các quy định về thủ tục đầu tư.',
+          C: 'Xây dựng báo cáo nghiên cứu tiền khả thi để chứng minh hiệu quả và tính khả thi của dự án trước khi ra quyết định đầu tư.',
+          D: 'Xây dựng phương án tuyển dụng công nhân vận hành nhà máy.'
+        },
+        answer: 'C',
+        explanation: 'Ở giai đoạn xây dựng ý tưởng, công việc quan trọng nhất là lập báo cáo nghiên cứu tiền khả thi để thẩm định hiệu quả và làm cơ sở quyết định đầu tư.'
+      },
+      {
+        id: 53,
+        question: 'Trong một dự án cải tạo nội thất văn phòng, kiến trúc sư (đơn vị tư vấn thiết kế) đề xuất sử dụng một loại vật liệu nhập khẩu mới rất đắt tiền. Chủ đầu tư lo ngại về ngân sách. Với vai trò là người của Ban Quản lý dự án đại diện cho Chủ đầu tư, bạn sẽ làm gì?',
+        options: {
+          A: 'Bác bỏ ngay lập tức đề xuất của kiến trúc sư để tiết kiệm chi phí.',
+          B: 'Yêu cầu kiến trúc sư giải trình, so sánh hiệu quả, chi phí, độ bền của vật liệu mới so với các phương án khác để Chủ đầu tư có đủ thông tin ra quyết định.',
+          C: 'Đồng ý ngay vì tin tưởng hoàn toàn vào chuyên môn của kiến trúc sư.',
+          D: 'Yêu cầu nhà thầu thi công quyết định việc lựa chọn vật liệu sao cho phù hợp về chi phí, tiến độ và chất lượng của sản phẩm, đồng thời rà soát chặt chẽ quy trình nhập khẩu vật liệu theo đề xuất.'
+        },
+        answer: 'B',
+        explanation: 'Ban QLDA đại diện chủ đầu tư phải đánh giá khách quan bằng cách yêu cầu so sánh chi phí – hiệu quả – độ bền giữa các phương án để chủ đầu tư quyết định chính xác.'
+      },
+      {
+        id: 54,
+        question: 'Một dự án Công nghệ thông tin cần rút ngắn tiến độ 2 tháng để kịp khai trương hệ thống. Theo tam giác ràng buộc, nhà quản lý cần làm gì?',
+        options: {
+          A: 'Giữ nguyên nguồn lực.',
+          B: 'Tăng thêm chi phí (thuê thêm nhân lực, công nghệ).',
+          C: 'Cắt giảm yêu cầu chất lượng sản phẩm (giảm bớt các yếu tố kỹ thuật).',
+          D: 'Kéo dài thời gian hơn nữa.'
+        },
+        answer: 'B',
+        explanation: 'Theo tam giác ràng buộc, để rút ngắn thời gian hoàn thành mà vẫn giữ nguyên chất lượng sản phẩm, giải pháp chuẩn là tăng thêm chi phí (bổ sung nhân lực, công nghệ).'
+      },
+      {
+        id: 55,
+        question: 'Khi giám sát một dự án cơ khí, phát hiện tiến độ chậm trễ do thiếu nguyên liệu, quyết định hợp lý nhất là:',
+        options: {
+          A: 'Bỏ qua và tiếp tục.',
+          B: 'Tạm dừng dự án vô thời hạn cho đến khi có đủ nguyên liệu.',
+          C: 'Điều chỉnh kế hoạch cung ứng vật tư.',
+          D: 'Giảm chất lượng sản phẩm.'
+        },
+        answer: 'C',
+        explanation: 'Xử lý đúng nguyên nhân gốc rễ gây chậm tiến độ là điều chỉnh kế hoạch cung ứng vật tư (tìm nhà cung cấp thay thế hoặc đẩy nhanh tiến độ giao hàng).'
+      },
+      {
+        id: 56,
+        question: 'Một dự án đang bị chậm tiến độ. Để đẩy nhanh tiến độ, nhà quản lý quyết định tăng thêm nhân công và máy móc, chấp nhận chi phí tăng lên. Quyết định này minh họa cho sự đánh đổi giữa các mục tiêu cơ bản nào của quản lý dự án?',
+        options: {
+          A: 'Đánh đổi giữa chi phí và chất lượng.',
+          B: 'Đánh đổi giữa thời gian và chi phí.',
+          C: 'Đánh đổi giữa thời gian và chất lượng.',
+          D: 'Đánh đổi giữa phạm vi và chi phí.'
+        },
+        answer: 'B',
+        explanation: 'Bỏ thêm tiền mua/thuê nhân công và máy móc để rút ngắn thời gian hoàn thành là sự đánh đổi trực tiếp giữa thời gian và chi phí.'
+      },
+      {
+        id: 57,
+        question: 'Một doanh nghiệp quyết định mở thêm một chi nhánh mới tại TP.HCM. Việc xác định địa điểm, thuê mặt bằng và trang trí cửa hàng để chuẩn bị khai trương được xem là một dự án vì:',
+        options: {
+          A: 'Nó là hoạt động sản xuất kinh doanh lặp đi lặp lại hàng ngày.',
+          B: 'Nó có thời điểm bắt đầu, kết thúc rõ ràng và tạo ra một cửa hàng duy nhất.',
+          C: 'Nó sử dụng nguồn vốn giới hạn của doanh nghiệp và thực hiện trong một giai đoạn nhất định.',
+          D: 'Nó không có rủi ro về mặt tài chính.'
+        },
+        answer: 'B',
+        explanation: 'Công việc này hội đủ hai đặc tính cốt lõi của dự án: có thời gian bắt đầu – kết thúc xác định (tạm thời) và tạo ra một chi nhánh riêng biệt (duy nhất).'
+      },
+      {
+        id: 58,
+        question: 'Trong giai đoạn "Xây dựng ý tưởng" của một dự án xây dựng nhà máy, hoạt động nào sau đây thể hiện đúng vai trò của nhà quản lý dự án?',
+        options: {
+          A: 'Trực tiếp tham gia vận hành máy móc sản xuất và tổ chức thi công ngoài công trường.',
+          B: 'Nghiên cứu tính khả thi và xác định các mục tiêu chiến lược của dự án.',
+          C: 'Ký biên bản nghiệm thu bàn giao công trình cho chủ đầu tư.',
+          D: 'Tuyển dụng công nhân vận hành cho nhà máy sau 2 năm nữa.'
+        },
+        answer: 'B',
+        explanation: 'Giai đoạn xây dựng ý tưởng tập trung vào nghiên cứu tính khả thi và xác lập các mục tiêu chiến lược làm tiền đề cho các giai đoạn sau.'
+      },
+      {
+        id: 59,
+        question: 'Chủ đầu tư một dự án khu đô thị muốn thay đổi thiết kế công viên trung tâm sau khi dự án đã triển khai được 50%. Với tư cách là Đơn vị tư vấn quản lý dự án, bạn nên khuyên Chủ đầu tư điều gì?',
+        options: {
+          A: 'Thực hiện thay đổi ngay lập tức vì cần chấp hành nghiêm sự phân công và điều động của Chủ đầu tư.',
+          B: 'Phân tích tác động của việc thay đổi thiết kế đến tổng mức đầu tư và tiến độ trước khi quyết định.',
+          C: 'Từ chối thay đổi vì sẽ làm tăng khối lượng công việc của tư vấn.',
+          D: 'Yêu cầu Nhà thầu tự chịu chi phí cho thay đổi này.'
+        },
+        answer: 'B',
+        explanation: 'Thay đổi thiết kế khi dự án đã làm được 50% ảnh hưởng lớn đến chi phí và tiến độ; cần phân tích kỹ tác động rồi mới trình chủ đầu tư phê duyệt.'
+      },
+      {
+        id: 60,
+        question: 'Một nhóm sinh viên thực hiện đồ án tốt nghiệp trong 15 tuần. Việc chia nhỏ đồ án thành các giai đoạn: Chọn đề tài, Thu thập dữ liệu, Viết nội dung và Bảo vệ là việc áp dụng kiến thức nào?',
+        options: {
+          A: 'Quản lý theo vòng đời dự án.',
+          B: 'Quản lý vận hành theo thời gian thực.',
+          C: 'Quản lý rủi ro tài chính.',
+          D: 'Quản lý nhân sự cấp cao.'
+        },
+        answer: 'A',
+        explanation: 'Phân chia đồ án thành các giai đoạn tuần tự từ khởi tạo đến kết thúc giúp kiểm soát tiến độ và kết quả từng chặng — chính là quản lý theo vòng đời dự án.'
+      },
+      {
+        id: 61,
+        question: 'Tại sao mức độ rủi ro và sự bất định trong dự án thường cao nhất ở giai đoạn "Xây dựng ý tưởng"?',
+        options: {
+          A: 'Vì lúc này nhân sự thực hiện dự án còn mỏng và cần phải sử dụng nhiều chi phí cho các khâu lên ý tưởng.',
+          B: 'Vì thông tin về dự án còn chưa đầy đủ, các quyết định có tầm ảnh hưởng lớn nhưng dữ liệu lại ít nhất.',
+          C: 'Vì giai đoạn này có số lượng nhân công đông nhất.',
+          D: 'Vì đây là giai đoạn dự án đã hoàn thành.'
+        },
+        answer: 'B',
+        explanation: 'Lúc mới xây dựng ý tưởng, dữ liệu và thông tin thực tế còn ít nhất trong khi các quyết định mang tầm ảnh hưởng lớn nhất nên rủi ro cao nhất.'
+      },
+      {
+        id: 62,
+        question: 'Một dự án chế tạo robot cứu hộ mới lần đầu tiên được thực hiện tại Việt Nam. Đặc trưng nào của dự án được thể hiện rõ nhất ở đây?',
+        options: {
+          A: 'Tính lặp lại thường xuyên.',
+          B: 'Tính độc nhất.',
+          C: 'Tính vĩnh cửu.',
+          D: 'Không giới hạn nguồn lực.'
+        },
+        answer: 'B',
+        explanation: 'Chế tạo một sản phẩm công nghệ mới lần đầu tiên xuất hiện thể hiện rõ đặc trưng "tính độc nhất" của dự án.'
+      },
+      {
+        id: 63,
+        question: 'Một dự án đang ở giai đoạn "Triển khai", chi phí thực tế bắt đầu tăng vọt và nguồn nhân lực đạt mức tối đa. Nhà quản lý dự án cần tập trung vào việc gì nhất để đảm bảo thành công?',
+        options: {
+          A: 'Thay đổi toàn bộ ý tưởng ban đầu của dự án nhằm đảm bảo tối ưu về mặt tài chính.',
+          B: 'Giám sát chặt chẽ tiến độ và điều phối nguồn lực hiệu quả để tránh lãng phí.',
+          C: 'Ngừng dự án để lập lại kế hoạch từ đầu.',
+          D: 'Chỉ quan tâm đến việc hoàn thiện hồ sơ pháp lý.'
+        },
+        answer: 'B',
+        explanation: 'Ở giai đoạn triển khai, chi phí và nhân lực đạt đỉnh nên nhiệm vụ ưu tiên hàng đầu là giám sát sát tiến độ và điều phối nguồn lực tối ưu để tránh lãng phí.'
+      },
+      {
+        id: 64,
+        question: 'Khi xem xét "Tam giác ràng buộc" (Thời gian - Chi phí - Chất lượng), nếu Chủ đầu tư yêu cầu rút ngắn thời gian hoàn thành dự án sớm hơn 3 tháng mà vẫn giữ nguyên chất lượng, nhà quản lý dự án cần phải ứng phó như thế nào?',
+        options: {
+          A: 'Yêu cầu tăng ngân sách để thuê thêm nhân công và thiết bị.',
+          B: 'Giảm bớt các tiêu chuẩn an toàn của dự án.',
+          C: 'Ép nhân viên làm việc gấp đôi thời gian mà không trả thêm lương.',
+          D: 'Phớt lờ yêu cầu của Chủ đầu tư.'
+        },
+        answer: 'A',
+        explanation: 'Muốn rút ngắn tiến độ mà không làm giảm chất lượng hay an toàn thì theo tam giác ràng buộc bắt buộc phải tăng chi phí để bổ sung nhân công và thiết bị.'
+      },
+      {
+        id: 65,
+        question: 'Dự án xây dựng một phần mềm quản lý nội bộ cho công ty đã hoàn thành việc lập trình và đang chuyển sang bước cài đặt, đào tạo người dùng. Dự án này đang nằm ở giai đoạn nào của vòng đời dự án?',
+        options: {
+          A: 'Giai đoạn xây dựng ý tưởng.',
+          B: 'Giai đoạn phát triển (Lập kế hoạch).',
+          C: 'Giai đoạn triển khai.',
+          D: 'Giai đoạn kết thúc.'
+        },
+        answer: 'D',
+        explanation: 'Giai đoạn cài đặt hoàn thiện, đào tạo người dùng và bàn giao sản phẩm để đưa vào sử dụng thuộc giai đoạn Kết thúc vòng đời dự án.'
+      },
+      {
+        id: 66,
+        question: 'Một dự án thủy điện gặp sự cố do lũ lụt bất ngờ làm hư hỏng một phần công trình đang thi công. Việc nhà quản lý phải điều chỉnh lại kế hoạch và huy động vốn dự phòng minh họa cho đặc điểm nào của quản lý dự án?',
+        options: {
+          A: 'Quản lý dự án là một quá trình tĩnh, không thay đổi.',
+          B: 'Quản lý dự án luôn gắn liền với rủi ro và sự bất định.',
+          C: 'Quản lý dự án chỉ tập trung vào việc tiết kiệm tiền.',
+          D: 'Quản lý dự án không cần quan tâm đến các yếu tố ngoại cảnh.'
+        },
+        answer: 'B',
+        explanation: 'Thiên tai bất ngờ buộc phải điều chỉnh kế hoạch và dùng nguồn dự phòng minh họa rõ quản lý dự án luôn gắn liền với rủi ro và tính bất định.'
+      }
+    ];
+
+    // Bản đồ tra cứu nhanh câu hỏi theo ID (1..66)
+    const QUESTION_MAP = Object.fromEntries(QUESTIONS_DATA.map(q => [q.id, q]));
+    const STORAGE_KEY = 'qlda_chuong1_quiz_state_v1';
+
+    /**
+     * TRẠNG THÁI ỨNG DỤNG (STATE)
+     * Lưu tách biệt practiceAnswers và examAnswers để chuyển chế độ không làm mất bài.
+     */
+    const defaultState = () => ({
+      mode: 'practice',           // 'practice' | 'exam'
+      activeTab: 'quiz',          // 'quiz' | 'summary'
+      practiceAnswers: {},        // { [id]: 'A'|'B'|'C'|'D' }
+      examAnswers: {},            // { [id]: 'A'|'B'|'C'|'D' }
+      examSubmitted: false,       // true sau khi bấm Nộp bài ở chế độ Thi thử
+      order: QUESTIONS_DATA.map(q => q.id),
+      currentIndex: 0,
+      wrongReviewActive: false,   // true khi đang bật chế độ Ôn lại câu sai
+      wrongReviewIds: [],         // Danh sách ID các câu đang ôn lại
+      summaryFilter: 'all',       // 'all' | 'wrong' | 'correct' | 'unanswered'
+      summarySearch: '',
+      darkMode: false
+    });
+
+    let state = loadState();
+
+    // ===================== LƯU & ĐỌC LOCALSTORAGE =====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const init = defaultState();
+          // Tự động nhận diện giao diện tối từ hệ thống trong lần đầu mở
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            init.darkMode = true;
+          }
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaultState(), ...parsed };
+        // Đảm bảo mảng order hợp lệ chứa đủ 66 câu
+        if (!Array.isArray(merged.order) || merged.order.length !== QUESTIONS_DATA.length) {
+          merged.order = QUESTIONS_DATA.map(q => q.id);
+        }
+        return merged;
+      } catch (err) {
+        console.error('Lỗi đọc dữ liệu từ localStorage:', err);
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Lỗi lưu dữ liệu vào localStorage:', err);
+      }
+    }
+
+    // ===================== HÀM HỖ TRỢ TRẠNG THÁI =====================
+    function getActiveAnswers() {
+      return state.mode === 'practice' ? state.practiceAnswers : state.examAnswers;
+    }
+
+    function isGraded() {
+      // Ở chế độ Ôn tập luôn chấm ngay; ở Thi thử chỉ chấm sau khi Nộp bài
+      return state.mode === 'practice' || state.examSubmitted;
+    }
+
+    function getActiveQuestionIds() {
+      if (state.wrongReviewActive && state.wrongReviewIds.length > 0) {
+        return state.wrongReviewIds;
+      }
+      return state.order;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ===================== GIAO DIỆN SÁNG / TỐI =====================
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
+    }
+
+    // ===================== THÔNG BÁO TOAST & MODAL =====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-brand-900 text-white border-brand-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        error: 'bg-rose-600 text-white border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function openModal({ title, bodyHtml, variant = 'info', actions = [] }) {
+      const modal = document.getElementById('customModal');
+      const iconWrap = document.getElementById('modalIconWrap');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const actionsEl = document.getElementById('modalActions');
+
+      const variants = {
+        info: {
+          cls: 'bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300',
+          svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+        },
+        success: {
+          cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+          svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+        },
+        warning: {
+          cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+          svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>'
+        },
+        danger: {
+          cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300',
+          svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>'
+        }
+      };
+
+      const v = variants[variant] || variants.info;
+      iconWrap.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${v.cls}`;
+      iconWrap.innerHTML = v.svg;
+      titleEl.textContent = title;
+      bodyEl.innerHTML = bodyHtml;
+      actionsEl.innerHTML = '';
+
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = act.label;
+        btn.className = act.className || 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors';
+        btn.addEventListener('click', () => {
+          closeModal();
+          if (typeof act.onClick === 'function') act.onClick();
+        });
+        actionsEl.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    // ===================== TÍNH TOÁN & HIỂN THỊ THỐNG KÊ =====================
+    function computeStats() {
+      const answers = getActiveAnswers();
+      const graded = isGraded();
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        const userAns = answers[q.id];
+        if (userAns) {
+          answered++;
+          if (graded) {
+            if (userAns === q.answer) correct++;
+            else wrong++;
+          }
+        }
+      });
+
+      const score10 = graded ? (correct / QUESTIONS_DATA.length) * 10 : 0;
+      const accuracy = graded && answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      return {
+        total: QUESTIONS_DATA.length,
+        answered,
+        correct,
+        wrong,
+        unanswered: QUESTIONS_DATA.length - answered,
+        score10,
+        accuracy,
+        graded
+      };
+    }
+
+    function renderStats() {
+      const s = computeStats();
+      document.getElementById('statAnswered').textContent = s.answered;
+      document.getElementById('statProgressBar').style.width = `${(s.answered / s.total) * 100}%`;
+
+      if (s.graded) {
+        document.getElementById('statCorrect').textContent = s.correct;
+        document.getElementById('statWrong').textContent = s.wrong;
+        document.getElementById('statScore').textContent = s.score10.toFixed(2);
+        document.getElementById('statAccuracy').textContent = `${s.accuracy}%`;
+      } else {
+        document.getElementById('statCorrect').textContent = '—';
+        document.getElementById('statWrong').textContent = '—';
+        document.getElementById('statScore').textContent = '—';
+        document.getElementById('statAccuracy').textContent = 'Chờ nộp';
+      }
+
+      // Cập nhật số lượng trên các nút lọc ở Tab Tổng hợp
+      document.getElementById('countAll').textContent = s.total;
+      document.getElementById('countWrong').textContent = s.graded ? s.wrong : 0;
+      document.getElementById('countCorrect').textContent = s.graded ? s.correct : 0;
+      document.getElementById('countUnanswered').textContent = s.unanswered;
+    }
+
+    // ===================== RENDER HEADER & CHẾ ĐỘ =====================
+    function renderHeaderControls() {
+      const btnPractice = document.getElementById('btnModePractice');
+      const btnExam = document.getElementById('btnModeExam');
+      const tabQuiz = document.getElementById('tabQuiz');
+      const tabSummary = document.getElementById('tabSummary');
+      const modeBadge = document.getElementById('modeBadge');
+      const btnSubmitPrimary = document.getElementById('btnSubmitExamPrimary');
+      const btnSubmitSide = document.getElementById('btnSubmitExamSide');
+      const legendSelected = document.getElementById('legendSelected');
+
+      const activeModeCls = 'bg-brand-800 text-white shadow-sm';
+      const inactiveModeCls = 'text-slate-600 dark:text-slate-300 hover:text-brand-800 dark:hover:text-white';
+
+      btnPractice.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all ${state.mode === 'practice' ? activeModeCls : inactiveModeCls}`;
+      btnExam.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all ${state.mode === 'exam' ? activeModeCls : inactiveModeCls}`;
+
+      const activeTabCls = 'bg-brand-800 text-white shadow-sm';
+      const inactiveTabCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+      tabQuiz.className = `px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 transition-all ${state.activeTab === 'quiz' ? activeTabCls : inactiveTabCls}`;
+      tabSummary.className = `px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 transition-all ${state.activeTab === 'summary' ? activeTabCls : inactiveTabCls}`;
+
+      if (state.mode === 'practice') {
+        modeBadge.textContent = 'Chế độ Ôn tập: Chọn đáp án để chấm ngay & xem giải thích';
+        btnSubmitPrimary.classList.add('hidden');
+        btnSubmitSide.classList.add('hidden');
+        legendSelected.classList.add('hidden');
+      } else if (!state.examSubmitted) {
+        modeBadge.textContent = 'Chế độ Thi thử: Đổi đáp án tự do trước khi bấm Nộp bài';
+        btnSubmitPrimary.classList.remove('hidden');
+        btnSubmitSide.classList.remove('hidden');
+        legendSelected.classList.remove('hidden');
+      } else {
+        modeBadge.textContent = 'Thi thử (Đã nộp bài): Đã mở khóa đáp án & giải thích 66 câu';
+        btnSubmitPrimary.classList.add('hidden');
+        btnSubmitSide.classList.add('hidden');
+        legendSelected.classList.add('hidden');
+      }
+
+      // Chuyển đổi giữa View Làm bài và View Tổng hợp
+      document.getElementById('viewQuiz').classList.toggle('hidden', state.activeTab !== 'quiz');
+      document.getElementById('viewSummary').classList.toggle('hidden', state.activeTab !== 'summary');
+
+      // Banner Ôn lại câu sai
+      const wrongBanner = document.getElementById('wrongReviewBanner');
+      if (state.wrongReviewActive && state.wrongReviewIds.length > 0) {
+        wrongBanner.classList.remove('hidden');
+        document.getElementById('wrongReviewText').textContent =
+          `Đang ôn lại ${state.wrongReviewIds.length} câu bạn vừa làm sai. Hoàn thành để củng cố kiến thức!`;
+      } else {
+        wrongBanner.classList.add('hidden');
+      }
+    }
+
+    // ===================== RENDER THẺ CÂU HỎI HIỆN TẠI =====================
+    function renderCurrentQuestion() {
+      const ids = getActiveQuestionIds();
+      if (state.currentIndex >= ids.length) state.currentIndex = 0;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const qId = ids[state.currentIndex];
+      const q = QUESTION_MAP[qId];
+      const answers = getActiveAnswers();
+      const userAns = answers[qId];
+      const graded = isGraded();
+      const showFeedback = graded && Boolean(userAns || (state.mode === 'exam' && state.examSubmitted));
+
+      document.getElementById('questionPositionBadge').textContent = `Câu ${state.currentIndex + 1} / ${ids.length}`;
+      document.getElementById('questionOriginalId').textContent = `(Mã gốc: Câu ${q.id})`;
+      document.getElementById('questionText').textContent = q.question;
+
+      // Trạng thái câu hỏi trên thanh tiêu đề thẻ
+      const statusPill = document.getElementById('questionStatusPill');
+      if (!userAns) {
+        statusPill.textContent = showFeedback ? 'Bỏ trống (Sai)' : 'Chưa làm';
+        statusPill.className = showFeedback
+          ? 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/90 text-white'
+          : 'px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white';
+      } else if (!graded) {
+        statusPill.textContent = `Đã chọn: ${userAns}`;
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/30 text-white border border-sky-300/40';
+      } else if (userAns === q.answer) {
+        statusPill.textContent = 'Chính xác ✓';
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-white';
+      } else {
+        statusPill.textContent = `Sai (Đáp án: ${q.answer})`;
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500 text-white';
+      }
+
+      // Render 4 phương án A/B/C/D
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        // Xác định màu sắc nút đáp án theo trạng thái
+        let cardCls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-brand-400 hover:bg-brand-50/60 dark:hover:bg-brand-950/40 text-slate-800 dark:text-slate-100';
+        let badgeCls = 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+        let trailingIcon = '';
+
+        if (!graded) {
+          // Chế độ Thi thử chưa nộp bài
+          if (userAns === key) {
+            cardCls = 'border-brand-600 bg-brand-50 dark:bg-brand-950/60 dark:border-brand-500 ring-2 ring-brand-500/20 text-brand-950 dark:text-white';
+            badgeCls = 'bg-brand-700 border-brand-700 text-white';
+          }
+        } else if (showFeedback) {
+          // Đã chấm điểm (Ôn tập sau khi chọn, hoặc Thi thử sau khi nộp)
+          if (key === q.answer) {
+            cardCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 dark:border-emerald-500 text-emerald-950 dark:text-emerald-100';
+            badgeCls = 'bg-emerald-600 border-emerald-600 text-white';
+            trailingIcon = `<span class="ml-auto shrink-0 text-emerald-600 dark:text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>`;
+          } else if (userAns === key && key !== q.answer) {
+            cardCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-500 text-rose-950 dark:text-rose-100';
+            badgeCls = 'bg-rose-600 border-rose-600 text-white';
+            trailingIcon = `<span class="ml-auto shrink-0 text-rose-600 dark:text-rose-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>`;
+          } else {
+            cardCls = 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 opacity-75';
+          }
+        }
+
+        // Khóa bấm lại sau khi đã nộp bài thi thử (chế độ ôn tập vẫn cho phép nhìn rõ kết quả và không ghi đè vô tình)
+        const isLocked = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && Boolean(userAns));
+
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3.5 transition-all duration-150 ${cardCls} ${isLocked ? 'cursor-default' : 'cursor-pointer active:scale-[0.995]'}`;
+        btn.disabled = isLocked;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${badgeCls}">
+            ${key}
+          </span>
+          <span class="text-sm sm:text-[15px] leading-relaxed pt-0.5 font-medium">${escapeHtml(q.options[key])}</span>
+          ${trailingIcon}
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(q.id, key));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Hộp Giải thích
+      const expBox = document.getElementById('explanationBox');
+      const expIcon = document.getElementById('explanationIcon');
+      const expTitle = document.getElementById('explanationTitle');
+      const expText = document.getElementById('explanationText');
+
+      if (showFeedback) {
+        const isCorrect = userAns === q.answer;
+        expBox.classList.remove('hidden');
+        if (isCorrect) {
+          expBox.className = 'mt-5 rounded-2xl p-4 border bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800';
+          expIcon.innerHTML = '<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+          expTitle.className = 'font-bold text-emerald-800 dark:text-emerald-300';
+          expTitle.textContent = `Chính xác! Đáp án đúng là ${q.answer}.`;
+        } else {
+          expBox.className = 'mt-5 rounded-2xl p-4 border bg-rose-50/90 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800';
+          expIcon.innerHTML = '<svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+          expTitle.className = 'font-bold text-rose-800 dark:text-rose-300';
+          expTitle.textContent = userAns
+            ? `Chưa chính xác! Bạn chọn ${userAns} — Đáp án đúng là ${q.answer}.`
+            : `Bạn chưa chọn đáp án — Đáp án đúng là ${q.answer}.`;
+        }
+        expText.innerHTML = `<strong class="text-slate-900 dark:text-white">Giải thích:</strong> ${escapeHtml(q.explanation)}`;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Nút Trước / Tiếp
+      document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+      document.getElementById('btnNext').disabled = state.currentIndex === ids.length - 1;
+    }
+
+    // ===================== RENDER BẢNG DANH MỤC 66 CÂU =====================
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      const ids = getActiveQuestionIds();
+      const answers = getActiveAnswers();
+      const graded = isGraded();
+
+      document.getElementById('gridCountLabel').textContent = ids.length;
+      grid.innerHTML = '';
+
+      ids.forEach((qId, idx) => {
+        const q = QUESTION_MAP[qId];
+        const userAns = answers[qId];
+        const isCurrent = idx === state.currentIndex;
+
+        let colorCls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700';
+
+        if (!graded) {
+          if (userAns) {
+            colorCls = 'bg-brand-600 text-white border-brand-600 hover:bg-brand-700';
+          }
+        } else {
+          if (userAns) {
+            if (userAns === q.answer) {
+              colorCls = 'bg-emerald-500 text-white border-emerald-500 hover:bg-emerald-600';
+            } else {
+              colorCls = 'bg-rose-500 text-white border-rose-500 hover:bg-rose-600';
+            }
+          } else if (state.mode === 'exam' && state.examSubmitted) {
+            colorCls = 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800';
+          }
+        }
+
+        const ringCls = isCurrent ? 'ring-2 ring-offset-2 ring-brand-600 dark:ring-brand-400 dark:ring-offset-slate-900 font-extrabold scale-105 z-10' : 'font-semibold';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.title = `Câu ${idx + 1} (Mã gốc: Câu ${qId})`;
+        btn.className = `h-9 rounded-lg text-xs border transition-all flex items-center justify-center ${colorCls} ${ringCls}`;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          saveState();
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // ===================== RENDER TAB TỔNG HỢP ĐÁP ÁN & GIẢI THÍCH =====================
+    function renderSummaryTab() {
+      // Cập nhật kiểu nút bộ lọc
+      document.querySelectorAll('.summary-filter-btn').forEach(btn => {
+        const filterVal = btn.getAttribute('data-filter');
+        const active = state.summaryFilter === filterVal;
+        btn.className = `summary-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
+          active
+            ? 'bg-brand-800 text-white border-brand-800 shadow-sm'
+            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+        }`;
+      });
+
+      const listEl = document.getElementById('summaryList');
+      const answers = getActiveAnswers();
+      const graded = isGraded();
+      const keyword = state.summarySearch.trim().toLowerCase();
+
+      const filtered = QUESTIONS_DATA.filter(q => {
+        const userAns = answers[q.id];
+        const status = !userAns
+          ? 'unanswered'
+          : (!graded ? 'pending' : (userAns === q.answer ? 'correct' : 'wrong'));
+
+        if (state.summaryFilter === 'correct' && status !== 'correct') return false;
+        if (state.summaryFilter === 'wrong' && status !== 'wrong') return false;
+        if (state.summaryFilter === 'unanswered' && status !== 'unanswered') return false;
+
+        if (keyword) {
+          const haystack = [
+            `câu ${q.id}`,
+            q.question,
+            q.options.A,
+            q.options.B,
+            q.options.C,
+            q.options.D,
+            q.explanation
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500 dark:text-slate-400 font-medium">Không tìm thấy câu hỏi nào khớp với bộ lọc hoặc từ khóa.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(q => {
+        const userAns = answers[q.id];
+        let badgeHtml = '';
+        let borderAccent = 'border-l-slate-300 dark:border-l-slate-700';
+
+        if (!userAns) {
+          badgeHtml = '<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Chưa làm</span>';
+        } else if (!graded) {
+          badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-800 dark:text-brand-200">Đã chọn ${userAns} (Chờ nộp)</span>`;
+          borderAccent = 'border-l-brand-600';
+        } else if (userAns === q.answer) {
+          badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Đúng (Chọn ${userAns})</span>`;
+          borderAccent = 'border-l-emerald-500';
+        } else {
+          badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">Sai (Chọn ${userAns})</span>`;
+          borderAccent = 'border-l-rose-500';
+        }
+
+        const card = document.createElement('article');
+        card.className = `bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 border-l-4 ${borderAccent} shadow-sm space-y-3`;
+
+        const optionsHtml = ['A', 'B', 'C', 'D'].map(key => {
+          const isCorrectKey = key === q.answer;
+          const isUserWrongKey = userAns === key && key !== q.answer;
+          let optCls = 'text-slate-600 dark:text-slate-300 bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800';
+          if (isCorrectKey) {
+            optCls = 'text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 font-semibold';
+          } else if (isUserWrongKey) {
+            optCls = 'text-rose-900 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700 line-through';
+          }
+          return `
+            <div class="px-3 py-2 rounded-xl border text-xs sm:text-sm ${optCls}">
+              <span class="font-bold mr-1.5">${key}.</span>${escapeHtml(q.options[key])}
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-900 text-white text-xs font-bold">Câu ${q.id}</span>
+              ${badgeHtml}
+            </div>
+            <button type="button" data-jump-id="${q.id}"
+              class="text-xs font-semibold text-brand-700 dark:text-brand-400 hover:underline flex items-center gap-1">
+              Mở câu này →
+            </button>
+          </div>
+
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+            ${escapeHtml(q.question)}
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${optionsHtml}
+          </div>
+
+          <div class="rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200/80 dark:border-brand-800/70 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <span class="font-bold text-brand-900 dark:text-brand-300">Đáp án chuẩn: ${q.answer}</span> —
+            ${escapeHtml(q.explanation)}
+          </div>
+        `;
+
+        card.querySelector('[data-jump-id]').addEventListener('click', () => {
+          state.wrongReviewActive = false;
+          state.activeTab = 'quiz';
+          const idx = state.order.indexOf(q.id);
+          state.currentIndex = idx >= 0 ? idx : 0;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        fragment.appendChild(card);
+      });
+
+      listEl.innerHTML = '';
+      listEl.appendChild(fragment);
+    }
+
+    // ===================== RENDER TOÀN BỘ ỨNG DỤNG =====================
+    function renderAll() {
+      applyTheme();
+      renderHeaderControls();
+      renderStats();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      if (state.activeTab === 'summary') {
+        renderSummaryTab();
+      }
+    }
+
+    // ===================== XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG =====================
+    function handleSelectOption(qId, optionKey) {
+      if (state.mode === 'practice') {
+        if (state.practiceAnswers[qId]) return;
+        state.practiceAnswers[qId] = optionKey;
+      } else {
+        if (state.examSubmitted) return;
+        state.examAnswers[qId] = optionKey;
+      }
+      saveState();
+      renderStats();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function handleSwitchMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.wrongReviewActive = false;
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+      showToast(
+        newMode === 'practice'
+          ? 'Đã chuyển sang chế độ Ôn tập (Chấm ngay)'
+          : 'Đã chuyển sang chế độ Thi thử (Chấm khi nộp bài)',
+        'info'
+      );
+    }
+
+    function handleSubmitExam() {
+      const s = computeStats();
+      const unansweredText = s.unanswered > 0
+        ? `<p class="mt-2 text-amber-700 dark:text-amber-300 font-medium">Bạn còn <strong>${s.unanswered} câu</strong> chưa chọn đáp án.</p>`
+        : `<p class="mt-2 text-emerald-700 dark:text-emerald-300 font-medium">Bạn đã hoàn thành đủ tất cả 66/66 câu hỏi!</p>`;
+
+      openModal({
+        title: 'Xác nhận nộp bài thi thử?',
+        bodyHtml: `<p>Sau khi nộp bài, hệ thống sẽ chấm điểm chính thức và mở giải thích cho toàn bộ 66 câu.</p>${unansweredText}`,
+        variant: s.unanswered > 0 ? 'warning' : 'success',
+        actions: [
+          { label: 'Tiếp tục làm bài' },
+          {
+            label: 'Nộp bài ngay',
+            className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors',
+            onClick: () => {
+              state.examSubmitted = true;
+              saveState();
+              renderAll();
+              showExamResultModal();
+            }
+          }
+        ]
+      });
+    }
+
+    function showExamResultModal() {
+      const s = computeStats();
+      openModal({
+        title: 'Kết quả bài Thi thử Chương 1',
+        variant: s.score10 >= 8 ? 'success' : (s.score10 >= 5 ? 'info' : 'warning'),
+        bodyHtml: `
+          <div class="mt-2 grid grid-cols-2 gap-2.5 text-center">
+            <div class="p-3 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Điểm hệ 10</div>
+              <div class="text-2xl font-extrabold text-brand-800 dark:text-brand-300">${s.score10.toFixed(2)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Số câu đúng</div>
+              <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${s.correct}/66</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Số câu sai</div>
+              <div class="text-xl font-bold text-rose-600 dark:text-rose-400">${s.wrong}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Chưa làm</div>
+              <div class="text-xl font-bold text-slate-700 dark:text-slate-200">${s.unanswered}</div>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Toàn bộ giải thích chi tiết đã được mở ở cả mục Làm bài và Tab Tổng hợp.</p>
+        `,
+        actions: [
+          {
+            label: 'Xem bảng Tổng hợp',
+            className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors',
+            onClick: () => {
+              state.activeTab = 'summary';
+              saveState();
+              renderAll();
+            }
+          },
+          {
+            label: 'Xem từng câu',
+            className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors'
+          }
+        ]
+      });
+    }
+
+    function handleReviewWrong() {
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        showToast('Hãy bấm "Nộp bài" trước để hệ thống xác định các câu sai.', 'warning');
+        return;
+      }
+
+      const answers = getActiveAnswers();
+      const wrongIds = QUESTIONS_DATA
+        .filter(q => answers[q.id] && answers[q.id] !== q.answer)
+        .map(q => q.id);
+
+      if (wrongIds.length === 0) {
+        showToast('Tuyệt vời! Hiện không có câu nào bạn làm sai.', 'success');
+        return;
+      }
+
+      // Chuyển sang chế độ Ôn tập và xóa đáp án cũ của đúng các câu sai đó để làm lại
+      state.mode = 'practice';
+      wrongIds.forEach(id => {
+        delete state.practiceAnswers[id];
+      });
+      state.wrongReviewActive = true;
+      state.wrongReviewIds = wrongIds;
+      state.activeTab = 'quiz';
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+      showToast(`Đã lọc ${wrongIds.length} câu làm sai để bạn ôn lại ngay!`, 'warning');
+    }
+
+    function handleShuffle() {
+      const arr = [...state.order];
+      // Thuật toán Fisher-Yates trộn ngẫu nhiên công bằng
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.order = arr;
+      if (state.wrongReviewActive && state.wrongReviewIds.length > 1) {
+        const wArr = [...state.wrongReviewIds];
+        for (let i = wArr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wArr[i], wArr[j]] = [wArr[j], wArr[i]];
+        }
+        state.wrongReviewIds = wArr;
+      }
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+      showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi!', 'info');
+    }
+
+    function handleReset() {
+      const modeName = state.mode === 'practice' ? 'Ôn tập' : 'Thi thử';
+      openModal({
+        title: `Làm lại từ đầu (${modeName})?`,
+        bodyHtml: `<p>Toàn bộ đáp án đã chọn trong chế độ <strong>${modeName}</strong> sẽ bị xóa sạch và khôi phục thứ tự câu hỏi từ 1 đến 66.</p>`,
+        variant: 'danger',
+        actions: [
+          { label: 'Hủy' },
+          {
+            label: 'Xác nhận làm lại',
+            className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors',
+            onClick: () => {
+              if (state.mode === 'practice') {
+                state.practiceAnswers = {};
+              } else {
+                state.examAnswers = {};
+                state.examSubmitted = false;
+              }
+              state.order = QUESTIONS_DATA.map(q => q.id);
+              state.wrongReviewActive = false;
+              state.wrongReviewIds = [];
+              state.currentIndex = 0;
+              saveState();
+              renderAll();
+              showToast(`Đã làm mới toàn bộ bài ${modeName}.`, 'success');
+            }
+          }
+        ]
+      });
+    }
+
+    // ===================== GẮN SỰ KIỆN (EVENT LISTENERS) =====================
+    function bindEvents() {
+      // Chuyển chế độ Ôn tập / Thi thử
+      document.getElementById('btnModePractice').addEventListener('click', () => handleSwitchMode('practice'));
+      document.getElementById('btnModeExam').addEventListener('click', () => handleSwitchMode('exam'));
+
+      // Chuyển chế độ Sáng / Tối
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      // Chuyển Tab chính
+      document.getElementById('tabQuiz').addEventListener('click', () => {
+        state.activeTab = 'quiz';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('tabSummary').addEventListener('click', () => {
+        state.activeTab = 'summary';
+        saveState();
+        renderAll();
+      });
+
+      // Điều hướng câu trước / sau
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveState();
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        }
+      });
+      document.getElementById('btnNext').addEventListener('click', () => {
+        const ids = getActiveQuestionIds();
+        if (state.currentIndex < ids.length - 1) {
+          state.currentIndex++;
+          saveState();
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        }
+      });
+
+      // Nộp bài thi thử
+      document.getElementById('btnSubmitExamPrimary').addEventListener('click', handleSubmitExam);
+      document.getElementById('btnSubmitExamSide').addEventListener('click', handleSubmitExam);
+
+      // Các nút tiện ích
+      document.getElementById('btnReviewWrong').addEventListener('click', handleReviewWrong);
+      document.getElementById('btnShuffle').addEventListener('click', handleShuffle);
+      document.getElementById('btnReset').addEventListener('click', handleReset);
+
+      // Thoát chế độ Ôn lại câu sai
+      document.getElementById('btnExitWrongReview').addEventListener('click', () => {
+        state.wrongReviewActive = false;
+        state.wrongReviewIds = [];
+        state.currentIndex = 0;
+        saveState();
+        renderAll();
+        showToast('Đã quay lại danh sách đầy đủ 66 câu.', 'info');
+      });
+
+      // Bộ lọc & Tìm kiếm ở Tab Tổng hợp
+      document.querySelectorAll('.summary-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.summaryFilter = btn.getAttribute('data-filter');
+          saveState();
+          renderSummaryTab();
+        });
+      });
+
+      const searchInput = document.getElementById('summarySearchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      searchInput.value = state.summarySearch;
+      btnClearSearch.classList.toggle('hidden', !state.summarySearch);
+
+      searchInput.addEventListener('input', (e) => {
+        state.summarySearch = e.target.value;
+        btnClearSearch.classList.toggle('hidden', !state.summarySearch);
+        saveState();
+        renderSummaryTab();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        state.summarySearch = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        saveState();
+        renderSummaryTab();
+        searchInput.focus();
+      });
+
+      // Đóng modal khi bấm ra ngoài nền mờ
+      document.getElementById('customModal').addEventListener('click', (e) => {
+        if (e.target.id === 'customModal') closeModal();
+      });
+
+      // Phím tắt bàn phím trên máy tính: Mũi tên Trái / Phải và A/B/C/D
+      document.addEventListener('keydown', (e) => {
+        // Không kích hoạt phím tắt khi đang nhập vào ô tìm kiếm hoặc đang mở modal
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (!document.getElementById('customModal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (state.activeTab !== 'quiz') return;
+
+        const ids = getActiveQuestionIds();
+        if (e.key === 'ArrowRight') {
+          if (state.currentIndex < ids.length - 1) {
+            e.preventDefault();
+            state.currentIndex++;
+            saveState();
+            renderCurrentQuestion();
+            renderQuestionGrid();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (state.currentIndex > 0) {
+            e.preventDefault();
+            state.currentIndex--;
+            saveState();
+            renderCurrentQuestion();
+            renderQuestionGrid();
+          }
+        } else {
+          const upper = e.key.toUpperCase();
+          if (['A', 'B', 'C', 'D'].includes(upper)) {
+            const qId = ids[state.currentIndex];
+            handleSelectOption(qId, upper);
+          }
+        }
+      });
+    }
+
+    // ===================== KHỞI CHẠY ỨNG DỤNG =====================
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
